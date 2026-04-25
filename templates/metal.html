@@ -1,0 +1,435 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infinity Car Palace</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: url("{% static 'asset/bmw.png' %}") no-repeat center center/cover;
+      color: white;
+      min-height: 200vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 70px;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 50px;
+      z-index: 1000;
+    }
+
+    nav .logo {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: #00bfff;
+      margin-left: -1300px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #00bfff;
+    }
+
+    .user-pic {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .user-pic:hover {
+      transform: scale(1.05);
+    }
+
+    .sub-menu-wrap {
+      position: absolute;
+      top: 70px;
+      right: 40px;
+      width: 220px;
+      background: #111;
+      border-radius: 10px;
+      overflow: hidden;
+      transform: scale(0);
+      transform-origin: top right;
+      transition: 0.3s ease;
+    }
+
+    .sub-menu-wrap.open-menu {
+      transform: scale(1);
+    }
+
+    .sub-menu { padding: 15px; }
+
+    .user-info { text-align: center; color: white; }
+
+    .user-info img { width: 60px; margin-bottom: 10px; }
+
+    .btn-login, .btn-signin, .btn-logout {
+      background: #00bfff;
+      border: none;
+      padding: 8px 14px;
+      margin: 4px 0;
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+      width: 90%;
+      transition: 0.3s;
+    }
+
+    .btn-login:hover, .btn-signin:hover, .btn-logout:hover {
+      background: #009adf;
+    }
+
+    .sub-menu-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ccc;
+      padding: 8px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .sub-menu-link:hover {
+      background: #222;
+    }
+
+    /* Main Content */
+    .content {
+      margin-top: 150px;
+      text-align: center;
+      padding: 50px;
+    }
+
+    .content h1 {
+      font-size: 60px;
+      text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .content p {
+      max-width: 800px;
+      margin: 20px auto;
+      font-size: 20px;
+      line-height: 1.6;
+      color: #eee;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Enhanced Form Styling */
+    .booking-form {
+      background: rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(0, 191, 255, 0.4);
+      box-shadow: 0 0 20px rgba(0, 191, 255, 0.2);
+      border-radius: 15px;
+      width: 60%;
+      margin: 50px auto;
+      padding: 40px;
+      backdrop-filter: blur(6px);
+      transition: 0.4s;
+    }
+
+    .booking-form:hover {
+      box-shadow: 0 0 30px rgba(0, 191, 255, 0.4);
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: #00bfff;
+      font-weight: 500;
+    }
+
+    .booking-form input,
+    .booking-form select,
+    .booking-form textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: grey;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .booking-form input:focus,
+    .booking-form select:focus,
+    .booking-form textarea:focus {
+      border: 1px solid #00bfff;
+      box-shadow: 0 0 8px #00bfff;
+    }
+
+    .booking-form textarea {
+      resize: none;
+    }
+
+    .btn-submit {
+      background: #00bfff;
+      color: white;
+      font-size: 18px;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 25px;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .btn-submit:hover {
+      background: #009adf;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      .booking-form {
+        width: 90%;
+        padding: 25px;
+      }
+    }
+
+    /* Footer */
+    footer {
+      background: #000;
+      color: white;
+      padding: 50px 100px;
+      margin-top: auto;
+    }
+
+    .footer-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .footer-section {
+      width: 22%;
+      margin-bottom: 30px;
+    }
+
+    .footer-section h3 {
+      color: #00bfff;
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+
+    .footer-section p {
+      color: #ccc;
+      margin: 6px 0;
+      font-size: 15px;
+    }
+
+    .footer-section a {
+      color: #ccc;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-section a:hover {
+      color: #00bfff;
+    }
+
+    .social a {
+      color: white;
+      margin-right: 12px;
+      font-size: 18px;
+      text-decoration: none;
+    }
+
+    .social a:hover {
+      color: #00bfff;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid #222;
+      padding-top: 20px;
+      color: #888;
+      font-size: 14px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .footer-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .footer-section {
+        width: 80%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <img src="{% static 'asset/infinity.png' %}" alt="Logo" style="height:50px;">
+    <div class="logo">INFINITY</div>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/category">Category</a></li>
+      <li><a href="/contact">Contact</a></li>
+      <li>
+        <img src="{% static 'asset/user.png' %}" class="user-pic" onclick="toggleMenu()">
+
+        <div class="sub-menu-wrap" id="subMenu">
+          <div class="sub-menu">
+            <div class="user-info">
+              {% if user.is_authenticated %}
+                <img src="{% static 'asset/man.png' %}">
+                <h4>{{ user.username }}</h4>
+                <a href="/logout"><button class="btn-logout">Logout</button></a>
+              {% else %}
+                <a href="/register"><button class="btn-signin">Signin</button></a>
+                <a href="/login"><button class="btn-login">Login</button></a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="content">
+    <h1>Welcome to Infinity Car Palace</h1>
+    <p>Book your custom wheel upgrade today! Fill out the form below, and our team will contact you shortly.</p>
+
+    <form class="booking-form">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Enter your name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="contact">Contact Number</label>
+        <input type="tel" id="contact" placeholder="Enter your mobile number" required>
+      </div>
+
+      <div class="form-group">
+        <label for="wheel-size">Preferred Wheel Size</label>
+        <select id="wheel-size" required>
+          <option value="">-- Select Option --</option>
+          <option>15" - Set of 4 Wheels</option>
+          <option>16" - Set of 4 Wheels</option>
+          <option>18" - Set of 4 Wheels</option>
+          <option>20" - Set of 4 Wheels</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Additional Notes</label>
+        <textarea id="message" rows="4" placeholder="Any special requests?"></textarea>
+      </div>
+
+      <button type="submit" class="btn-submit"><a href="/success">Submit Request</a></button>
+    </form>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <p>Email: infinity4carpalace@gmail.com</p>
+        <p>Phone: +91 92637 39352</p>
+        <p>Address: Unit 4B, Motorlane Industrial Park</p>
+        <div class="social">
+          <a href="#">Facebook</a>
+          <a href="#">Instagram</a>
+          <a href="#">Twitter</a>
+        </div>
+      </div>
+
+      <div class="footer-section">
+        <h3>Our Services</h3>
+        <p>Car Painting</p>
+        <p>Car Washing</p>
+        <p>Interior Detailing</p>
+        <p>Engine Diagnostics</p>
+      </div>
+
+      <div class="footer-section">
+        <h3>Major Brands</h3>
+        <p>SUZUKI</p>
+        <p>LAND ROVER</p>
+        <p>HYUNDAI</p>
+        <p>TOYOTA</p>
+      </div>
+
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <p><a href="/home">Home</a></p>
+        <p><a href="/about">About</a></p>
+        <p><a href="/category">Category</a></p>
+        <p><a href="/contact">Contact</a></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 INFINITY. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    let subMenu = document.getElementById("subMenu");
+    function toggleMenu() {
+      subMenu.classList.toggle("open-menu");
+    }
+  </script>
+
+</body>
+</html>

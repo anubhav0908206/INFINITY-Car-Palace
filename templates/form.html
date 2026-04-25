@@ -1,0 +1,132 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engine Tune Form</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    /* Background setup */
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #141E30, #243B55);
+      color: #fff;
+    }
+
+    /* Form styling */
+    form {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      padding: 40px 50px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      width: 350px;
+      text-align: center;
+    }
+
+    /* Heading */
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 1.8em;
+      color: #00b7ff;
+    }
+
+    /* Label */
+    label {
+      display: block;
+      text-align: left;
+      font-weight: 600;
+      margin-top: 15px;
+      margin-bottom: 5px;
+      font-size: 0.95em;
+    }
+
+    /* Inputs & Dropdown */
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.9);
+      font-size: 1em;
+      color: #000;
+      outline: none;
+      margin-bottom: 10px;
+      transition: box-shadow 0.3s ease;
+    }
+
+    input:focus, select:focus {
+      box-shadow: 0 0 10px #00b7ff;
+    }
+
+    /* Button */
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #00b7ff, #0072ff);
+      color: #fff;
+      font-size: 1.1em;
+      font-weight: bold;
+      margin-top: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #00b7ff, 0 0 45px #00b7ff;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 480px) {
+      form {
+        width: 90%;
+        padding: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <form method="post">
+    {% csrf_token %}
+    <h2>Engine Tune Form</h2>
+
+    <label>name</label>
+    <input type="text" placeholder="Enter your full name" name="name">
+
+    <label>Contact</label>
+    <input type="text" placeholder="Enter your contact number" name="contact">
+
+    <label>Age</label>
+    <input type="text" placeholder="Enter your age" name="age">
+
+    <label>Email</label>
+    <input type="email" placeholder="Enter your email" name="email">
+
+    <label>Engine Tune</label>
+    <select name="engine_tune" required>
+      <option value="">-- Select Option --</option>
+      <option>STAGE 1</option>
+      <option>STAGE 2</option>
+      <option>STAGE 3</option>
+      <option>ECU REMAP</option>
+    </select>
+
+    <button type="submit">SUBMIT</button>
+  </form>
+</body>
+</html>

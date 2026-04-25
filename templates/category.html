@@ -1,0 +1,429 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infinity — Services</title>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #00bfff;
+      --bg-dark: rgba(0,0,0,0.85);
+      --text: #fff;
+      --muted: #aaa;
+      --radius: 12px;
+      font-family: 'Archivo', sans-serif;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: url("{% static 'asset/mayback.png' %}") no-repeat center center/cover;
+      color: white;
+      min-height: 200vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* === NAVBAR (SAME AS ABOUT PAGE) === */
+    .navdiv {
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      backdrop-filter: blur(8px);
+      background: rgba(0, 0, 0, 0.7);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+    }
+    .navbar .left {
+      display: flex;
+      align-items: center;
+      margin-left: -400px;
+    }
+    .logo {
+      height: 45px;
+      width: auto;
+    }
+    .name {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 24px;
+      letter-spacing: 1px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 26px;
+      margin-left: 1390px;
+    }
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* === USER MENU === */
+    .user-pic {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid white;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-left: 50px;
+    }
+    .sub-menu-wrap {
+      position: absolute;
+      top: 70px;
+      right: 40px;
+      width: 220px;
+      background: #111;
+      border-radius: 10px;
+      overflow: hidden;
+      transform: scale(0);
+      transform-origin: top right;
+      transition: 0.3s ease;
+      z-index: 2000;
+    }
+    .sub-menu-wrap.open-menu {
+      transform: scale(1);
+    }
+    .sub-menu { padding: 15px; }
+    .user-info { text-align: center; color: white; }
+    .user-info img { width: 60px; margin-bottom: 10px; }
+    .btn-login, .btn-signin, .btn-logout {
+      background: var(--accent);
+      border: none;
+      padding: 8px 14px;
+      margin: 6px 0;
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+      width: 90%;
+      transition: 0.3s;
+    }
+    .btn-login:hover, .btn-signin:hover, .btn-logout:hover {
+      background: #009adf;
+    }
+
+    /* === SERVICE GRID === */
+    #service {
+      position: relative;
+      top: 150px;
+      text-align: center;
+      font-size: 48px;
+      font-weight: 700;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 1100px;
+      margin: 200px auto 100px;
+    }
+    .card {
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(6px);
+      border-radius: 14px;
+      padding: 24px;
+      text-align: left;
+      transition: 0.3s;
+      box-shadow: 0 6px 18px rgba(255,255,255,0.15);
+    }
+    .card:hover {
+      box-shadow: 0 6px 18px rgba(255,255,255,0.4);
+    }
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      background: linear-gradient(180deg, #000, #222);
+    }
+    .service-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-top: 10px;
+      color: white;
+    }
+    .service-desc {
+      color: #ccc;
+      font-size: 17px;
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+    .explore {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 18px;
+      color: var(--accent);
+      display: inline-block;
+      margin-top: 8px;
+      transition: 0.3s;
+    }
+    .explore:hover {
+      color: yellow;
+      transform: translateX(6px);
+    }
+
+    /* === FOOTER (SAME AS ABOUT PAGE) === */
+    footer {
+      background:#000;
+      color:#ccc;
+      padding:50px 20px;
+      text-align:center;
+      margin-top:3vh;
+    }
+    footer strong{color:#00bfff}
+    footer a{color:#00bfff;text-decoration:none;}
+    footer a:hover{text-decoration:underline;}
+
+    /* === Responsive === */
+    @media (max-width:900px){
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .about-row{grid-template-columns:1fr}
+      .reviews-grid{grid-template-columns:1fr}
+    }
+    /* Footer */
+    footer {
+      background: #000;
+      color: white;
+      padding: 50px 100px;
+      margin-top: auto;
+    }
+
+    .footer-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .footer-section {
+      width: 22%;
+      margin-bottom: 30px;
+    }
+
+    .footer-section h3 {
+      color: #00bfff;
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+
+    .footer-section p {
+      color: #ccc;
+      margin: 6px 0;
+      font-size: 15px;
+    }
+
+    .footer-section a {
+      color: #ccc;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-section a:hover {
+      color: #00bfff;
+    }
+
+    .social a {
+      color: white;
+      margin-right: 12px;
+      font-size: 18px;
+      text-decoration: none;
+    }
+
+    .social a:hover {
+      color: #00bfff;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid #222;
+      padding-top: 20px;
+      color: #888;
+      font-size: 14px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .footer-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .footer-section {
+        width: 80%;
+        text-align: center;
+      }
+    }
+  </style>
+  <script>
+    function toggleMenu(){
+      const subMenu = document.getElementById("subMenu");
+      subMenu.classList.toggle("open-menu");
+    }
+  </script>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navdiv">
+    <div class="navbar">
+      <div class="left">
+        <img src="{% static 'asset/infinity.png' %}" class="logo" alt="Infinity Logo">
+        <div class="name">INFINITY</div>
+      </div>
+      <div class="nav-links">
+        <a href="/home">Home</a>
+        <a href="/about">About</a>
+        <a href="#">Category</a>
+        <a href="/contact">Contact</a>
+      </div>
+      <div class="right">
+        <img src="{% static 'asset/user.png' %}" class="user-pic" onclick="toggleMenu()">
+        <div class="sub-menu-wrap" id="subMenu">
+          <div class="sub-menu">
+            <div class="user-info">
+              {% if user.is_authenticated %}
+                <img src="{% static 'asset/man.png' %}">
+                <h4>{{ user.username }}</h4>
+                <a href="/logout"><button class="btn-logout">Logout</button></a>
+              {% else %}
+                <a href="/register"><button class="btn-signin">Signin</button></a>
+                <a href="/login"><button class="btn-login">Login</button></a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES SECTION -->
+  <h2 id="service">Our Services</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="service-icon">🎨</div>
+      <div class="service-title">Painting</div>
+      <div class="service-desc">
+        Complete resprays, touch-ups, color matching and booth-cured finishes.
+        <br><a href="/paint" class="explore">EXPLORE</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="service-icon">🔧</div>
+      <div class="service-title">Mechanical Repair & Diagnostics</div>
+      <div class="service-desc">
+        Engine servicing, brakes, suspension, AC repairs and diagnostics with OBD tools.
+        <br><a href="/dignosis" class="explore">EXPLORE</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="service-icon">🛠️</div>
+      <div class="service-title">Body Repair & Restoration</div>
+      <div class="service-desc">
+        Dent removal, panel replacement, restoration for classic and modern cars.
+        <br><a href="/repair" class="explore">EXPLORE</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="service-icon">💦</div>
+      <div class="service-title">Washing</div>
+      <div class="service-desc">
+        Foam wash, polish, interior detailing, and deep clean services.
+        <br><a href="/wash" class="explore">EXPLORE</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="service-icon">🛞</div>
+      <div class="service-title">Alloy Wheels</div>
+      <div class="service-desc">
+        Metal alloys, wheel caps, and company-fitted designs.
+        <br><a href="/alloys" class="explore">EXPLORE</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="service-icon">📝</div>
+      <div class="service-title">Insurance</div>
+      <div class="service-desc">
+        First and third-party insurance assistance with full claim support.
+        <br><a href="/insurance" class="explore">EXPLORE</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <!-- Contact -->
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <p>Email: infinity4carpalace@gmail.com</p>
+        <p>Phone: +91 92637 39352</p>
+        <p>Address: Unit 4B, Motorlane Industrial Park</p>
+        <div class="social">
+          <a href="#">Facebook</a>
+          <a href="#">Instagram</a>
+          <a href="#">Twitter</a>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div class="footer-section">
+        <h3>Our Services</h3>
+        <p>Car Painting</p>
+        <p>Car Washing</p>
+        <p>Interior Detailing</p>
+        <p>Engine Diagnostics</p>
+      </div>
+
+      <!-- Major Brands -->
+      <div class="footer-section">
+        <h3>Major Brands</h3>
+        <p>SUZUKI</p>
+        <p>LAND ROVER</p>
+        <p>HYUNDAI</p>
+        <p>TOYOTA</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <p><a href="#">Home</a></p>
+        <p><a href="/about">About</a></p>
+        <p><a href="/category">Category</a></p>
+        <p><a href="/contact">Contact</a></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 INFINITY. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

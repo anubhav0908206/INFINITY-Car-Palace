@@ -1,0 +1,470 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Infinity — About Us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --accent:#0f6f5b;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --bg:#f5f7f8;
+      --radius:14px;
+      font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      background:var(--bg);
+      color:#0b1220;
+      line-height:1.45;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+    }
+
+    /* === NAVBAR === */
+    .navdiv {
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 999;
+      backdrop-filter: blur(10px);
+      background: rgba(0, 0, 0);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+    }
+
+    .navbar .left {
+      display: flex;
+      align-items: center;
+      margin-left: -400px;
+      
+    }
+
+    .navbar .logo {
+      height: 45px;
+      width: auto;
+    }
+
+    .name {
+      color:#00bfff;
+      font-weight:700;
+      font-size:20px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      margin-left: 1450px;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #00bfff;
+    }
+
+    .user-pic {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid white;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-left: 50px;
+    }
+
+    .user-pic:hover {
+      transform: scale(1.05);
+    }
+
+    .sub-menu-wrap {
+      position: absolute;
+      top: 70px;
+      right: 40px;
+      width: 220px;
+      background: #111;
+      border-radius: 10px;
+      overflow: hidden;
+      transform: scale(0);
+      transform-origin: top right;
+      transition: 0.3s ease;
+    }
+
+    .sub-menu-wrap.open-menu {
+      transform: scale(1);
+    }
+
+    .sub-menu { padding: 15px; }
+
+    .user-info { text-align: center; color: white; }
+
+    .user-info img { width: 60px; margin-bottom: 10px; }
+
+    .btn-login, .btn-signin, .btn-logout {
+      background: #00bfff;
+      border: none;
+      padding: 8px 14px;
+      margin: 4px 0;
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+      width: 90%;
+      transition: 0.3s;
+    }
+
+    .btn-login:hover, .btn-signin:hover, .btn-logout:hover {
+      background: #009adf;
+    }
+
+    .sub-menu-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ccc;
+      padding: 8px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .sub-menu-link:hover {
+      background: #222;
+    }
+
+    /* === HEADER === */
+    header{
+      background:linear-gradient(90deg,#062c2a 0%, rgba(6,44,42,0.85) 60%), 
+      url('https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1600&q=80') 
+      center/cover no-repeat;
+      color:#fff;
+      padding:120px 20px 60px;
+      margin-top:70px;
+    }
+
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+    h1{font-size:36px;margin:8px 0 0}
+    p.lead{color:rgba(255,255,255,0.9);max-width:760px}
+
+    /* === SERVICES === */
+    section.services{padding:48px 0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{background:var(--card);border-radius:12px;padding:20px;box-shadow:0 6px 18px rgba(11,18,32,0.06)}
+    .service-icon{width:56px;height:56px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:20px;background:linear-gradient(180deg,#e6fffa,#e0f7f2)}
+    .service-title{font-weight:700;margin-top:10px}
+    .service-desc{color:var(--muted);margin-top:8px;font-size:14px}
+
+    /* === ABOUT === */
+    .about-row{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;padding:28px 0}
+    .about img{width:100%;border-radius:12px;object-fit:cover;box-shadow:0 10px 30px rgba(9,10,11,0.06)}
+
+    /* === GALLERY === */
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+    .gallery img{width:100%;height:160px;object-fit:cover;border-radius:10px}
+
+    /* === REVIEWS === */
+    section.reviews{padding:36px 0}
+    .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .review{background:linear-gradient(180deg,#ffffff,#fbfdfe);padding:18px;border-radius:12px;border:1px solid rgba(11,18,32,0.04)}
+    .review .meta{display:flex;gap:12px;align-items:center}
+    .avatar{width:56px;height:56px;border-radius:50%;overflow:hidden;flex-shrink:0}
+    .avatar img{width:100%;height:100%;object-fit:cover}
+    .name{font-weight:700;color:#00bfff}
+    .stars{color:#e09b3c;font-weight:700}
+    .quote{margin-top:10px;color:var(--muted);font-size:14px}
+
+    /* === FOOTER === */
+    footer {
+      background:#000;
+      color:#ccc;
+      padding:50px 20px;
+      text-align:center;
+      margin-top:3vh;
+    }
+    footer strong{color:#00bfff}
+    footer a{color:#00bfff;text-decoration:none;}
+    footer a:hover{text-decoration:underline;}
+
+    /* === Responsive === */
+    @media (max-width:900px){
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .about-row{grid-template-columns:1fr}
+      .reviews-grid{grid-template-columns:1fr}
+    }
+    /* Footer */
+    footer {
+      background: #000;
+      color: white;
+      padding: 50px 100px;
+      margin-top: auto;
+    }
+
+    .footer-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .footer-section {
+      width: 22%;
+      margin-bottom: 30px;
+    }
+
+    .footer-section h3 {
+      color: #00bfff;
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+
+    .footer-section p {
+      color: #ccc;
+      margin: 6px 0;
+      font-size: 15px;
+    }
+
+    .footer-section a {
+      color: #ccc;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-section a:hover {
+      color: #00bfff;
+    }
+
+    .social a {
+      color: white;
+      margin-right: 12px;
+      font-size: 18px;
+      text-decoration: none;
+    }
+
+    .social a:hover {
+      color: #00bfff;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid #222;
+      padding-top: 20px;
+      color: #888;
+      font-size: 14px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .footer-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .footer-section {
+        width: 80%;
+        text-align: center;
+      }
+    }
+    
+  </style>
+
+  <script>
+    function toggleMenu(){
+      const subMenu = document.getElementById("subMenu");
+      subMenu.classList.toggle("open-menu");
+    }
+  </script>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navdiv">
+    <div class="navbar">
+      <div class="left">
+        <img src="{% static 'asset/infinity.png' %}" class="logo" alt="Infinity Logo">
+        <div class="name">INFINITY</div>
+      </div>
+
+      <div class="nav-links">
+        <a href="/home">Home</a>
+        <a href="#">About</a>
+        <a href="/category">Category</a>
+        <a href="/contact">Contact</a>
+      </div>
+
+      <div class="right">
+        <img src="{% static 'asset/user.png' %}" class="user-pic" onclick="toggleMenu()">
+
+        <div class="sub-menu-wrap" id="subMenu">
+          <div class="sub-menu">
+            <div class="user-info">
+              {% if user.is_authenticated %}
+                <img src="{% static 'asset/man.png' %}">
+                <h4>{{ user.username }}</h4>
+                <a href="/logout"><button class="btn-logout">Logout</button></a>
+              {% else %}
+                <a href="/register"><button class="btn-signin">Signin</button></a>
+                <a href="/login"><button class="btn-login">Login</button></a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <h1>We bring your car back to life — with care and precision</h1>
+      <p class="lead">
+        At Infinity we combine craftsmanship with modern facilities to deliver
+        high-quality painting, body repair and full-service vehicle care.
+        Trusted by thousands of drivers for honest work and fair pricing.
+      </p>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <!-- SERVICES -->
+    <section class="services">
+      <h2 style="margin-bottom:18px;font-size:22px">Our Services</h2>
+      <div class="grid">
+        <div class="card"><div class="service-icon">🎨</div><div class="service-title">Automotive Painting</div><div class="service-desc">Complete resprays, touch-ups, color matching and booth-cured finishes.</div></div>
+        <div class="card"><div class="service-icon">🔧</div><div class="service-title">Mechanical Repair</div><div class="service-desc">Engine servicing, brakes, suspension, AC repairs and diagnostics.</div></div>
+        <div class="card"><div class="service-icon">🛠️</div><div class="service-title">Body Repair & Restoration</div><div class="service-desc">Dent removal, panel replacement, classic car restoration.</div></div>
+        <div class="card"><div class="service-icon">💦</div><div class="service-title">Washing</div><div class="service-desc">Foam wash, polish, dry clean, interior detailing.</div></div>
+        <div class="card"><div class="service-icon">🛞</div><div class="service-title">Alloy Wheels</div><div class="service-desc">Metal alloys, wheel caps, company-fitted designs.</div></div>
+        <div class="card"><div class="service-icon">📝</div><div class="service-title">Insurance</div><div class="service-desc">1st & 3rd party insurance handled with assistance.</div></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about">
+      <div class="about-row">
+        <div>
+          <h3>About Infinity</h3>
+          <p style="color:var(--muted)">Founded by experienced technicians, Infinity was created to offer transparent, reliable car care. We use OEM-quality parts, provide clear estimates, and stand behind our workmanship with a warranty.</p>
+          <ul style="color:var(--muted);padding-left:18px;margin-top:8px">
+            <li>State-of-the-art paint booth with dust control</li>
+            <li>Skilled technicians with manufacturer training</li>
+            <li>Free inspection & written quotes</li>
+          </ul>
+          <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap">
+            <a href="#reviews" style="text-decoration:none;background:var(--accent);color:white;padding:10px 14px;border-radius:10px;font-weight:700">See customer reviews</a>
+            <a href="#contact" style="text-decoration:none;border:1px solid rgba(11,18,32,0.06);padding:10px 14px;border-radius:10px;color:var(--muted)">Book an inspection</a>
+          </div>
+        </div>
+        <div>
+          <img src="{% static 'asset/polish.png' %}" alt="technician polishing car"/>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <img src="{% static 'asset/spray.png' %}" alt="spray painting car"/>
+        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80" alt="car repair"/>
+        <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=800&q=80" alt="car workshop"/>
+        <img src="https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?auto=format&fit=crop&w=800&q=80" alt="detailing interior"/>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews" class="reviews">
+      <h2 style="margin-bottom:16px;font-size:22px">Happy Customers</h2>
+      <div class="reviews-grid">
+        <div class="review"><div class="meta"><div class="avatar"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80"></div><div><div class="name">Rohit K.</div><div class="stars">★★★★☆</div></div></div><div class="quote">They repaired my bumper and matched the paint perfectly. Clear pricing and quick turnaround — very pleased with the finish.</div></div>
+        <div class="review"><div class="meta"><div class="avatar"><img src="{% static 'asset/user.png' %}"></div><div><div class="name">Meera S.</div><div class="stars">★★★★★</div></div></div><div class="quote">Excellent service — my AC and brakes were fixed, and they explained everything. Friendly staff and honest estimates.</div></div>
+        <div class="review"><div class="meta"><div class="avatar"><img src="{% static 'asset/man.png' %}"></div><div><div class="name">Ankit P.</div><div class="stars">★★★★★</div></div></div><div class="quote">Trusted these guys with my classic car restoration — they did an amazing job. Attention to detail is outstanding.</div></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="padding:30px 0">
+      <div class="card" style="display:flex;gap:20px;align-items:center">
+        <div style="flex:1">
+          <h3>Get in touch</h3>
+          <p style="margin:0;color:var(--muted)">Call us or drop by for a free inspection. We’ll provide a clear, written quote.</p>
+        </div>
+        <div style="text-align:right">
+          <div style="font-weight:800;font-size:18px">+91 9263739352</div>
+          <div style="color:var(--muted);margin-top:6px">Mon–Sat • 9:00 AM – 6:00 PM</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <!-- Contact -->
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <p>Email: infinity4carpalace@gmail.com</p>
+        <p>Phone: +91 92637 39352</p>
+        <p>Address: Unit 4B, Motorlane Industrial Park</p>
+        <div class="social">
+          <a href="#">Facebook</a>
+          <a href="#">Instagram</a>
+          <a href="#">Twitter</a>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div class="footer-section">
+        <h3>Our Services</h3>
+        <p>Car Painting</p>
+        <p>Car Washing</p>
+        <p>Interior Detailing</p>
+        <p>Engine Diagnostics</p>
+      </div>
+
+      <!-- Major Brands -->
+      <div class="footer-section">
+        <h3>Major Brands</h3>
+        <p>SUZUKI</p>
+        <p>LAND ROVER</p>
+        <p>HYUNDAI</p>
+        <p>TOYOTA</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <p><a href="#">Home</a></p>
+        <p><a href="/about">About</a></p>
+        <p><a href="/category">Category</a></p>
+        <p><a href="/contact">Contact</a></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 INFINITY. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

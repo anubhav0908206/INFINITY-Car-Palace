@@ -1,0 +1,21 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% for ele in b %}
+     <tr>
+        <td>{{ele.name}}</td>
+        <td>{{ele.contact}}</td>
+        <td>{{ele.age}}</td>
+     </tr>
+    {%endfor%}
+
+    
+    
+</body>
+</html>

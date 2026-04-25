@@ -1,0 +1,88 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Car Color Palette</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f4f4f4;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            width: 350px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        .color-box {
+            width: 100%;
+            height: 60px;
+            margin: 10px 0;
+            border-radius: 8px;
+            line-height: 60px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .red {
+            background-color: red;
+        }
+
+        .metallic-blue {
+            background: linear-gradient(45deg, #1f3c88, #4a69bd);
+        }
+
+        .metallic-black {
+            background: linear-gradient(45deg, #2c2c2c, #555555);
+        }
+
+        .matte-black {
+            background-color: #1a1a1a;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            border: none;
+            background-color: #333;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Select Car Color</h2>
+
+    <div class="color-box red">Red</div>
+    <div class="color-box metallic-blue">Metallic Blue</div>
+    <div class="color-box metallic-black">Metallic Black</div>
+    <div class="color-box matte-black">Matte Black</div>
+
+    <button type="submit">Submit</button>
+</div>
+
+</body>
+</html>

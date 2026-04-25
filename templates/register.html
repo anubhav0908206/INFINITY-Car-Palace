@@ -1,0 +1,126 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #a {
+            position: absolute;
+            left:850px;
+            bottom:40px;
+            
+        }
+        #b {
+            position: absolute;
+            right:850px;
+            bottom:40px;
+        }
+        #B {
+            font-size: 40px;
+            color:white;
+            text-align: center;
+            background-color: transparent;
+            backdrop-filter: blur(2px);
+            box-shadow: 0 0 20px 5px rgba(104, 104, 104, 0.436); 
+            position:absolute;
+            top:0px;
+            left:0px;width:100vw;height:10vh;
+            
+        }
+        #C {
+            background: rgba(0, 0, 0, 0.5);
+            color:white;
+            position: relative;
+            font-size: 40px;text-align: center;
+            top:150px;
+            width:1000px;height:600px;
+            margin-left: 560px;
+        }
+        .box1 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+            flex: 1;
+            text-align: left;
+            color: white; /* adjust for visibility */
+            font-weight: bold;
+            padding:0.5rem;
+            
+        }
+        .a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+            position: absolute;
+            width:500px;right:90px;
+            margin-left: 20px;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            text-align: center;
+        }
+        #g {
+            margin-top: auto;
+            height:40px;width:200px;
+            border-radius: 8px;
+        }
+
+        #g:hover {
+            background-position: right center;
+            color: #fff;
+            background-color: #00b7ff;
+            box-shadow: 0px 0px 15px #00b7ff, 0px 0px 45px #00b7ff, 0px 0px 90px #00b7ff;
+            text-decoration: none;
+        }
+        body {
+            background-image: url(/static/asset/ramp.png);
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        h5 {
+            color:red;
+            font-size: 25px;
+            font-family:'Times New Roman', Times, serif;
+            
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <div id="B">INFINITY
+        <div><img src="{%static 'asset/infinity.png'%}" id="a"></div>
+        <div><img src="{%static 'asset/infinity.png'%}"  id="b"></div>
+    </div>
+    <div id="A">
+        <div id="C">WELCOME TO INFINITY!
+            {% for M in messages %}
+            <h5>{{ M }}</h5>
+            {% endfor %}
+            <form method="post">
+                {% csrf_token %}
+                <div class="box1">Username
+                    
+                    <input type="text" placeholder="enter username" class="a" name="username">
+                </div>
+                <div class="box1">New Password
+                    <input type="password" placeholder="new password" class="a" name="password">
+                </div>
+                <div class="box1">Confirm Password
+                    <input type="password" placeholder="confirm password" class="a" name="cpassword">
+                </div>
+                <div class="box1">Email
+                    <input type="mail" placeholder="enter email" class="a" name="email">
+                </div>
+                
+                <button type="submit" id="g">CREATE ACCOUNT</button>
+            </form>                                    
+        </div>
+    </div>
+    
+        
+</body>
+</html>

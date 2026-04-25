@@ -1,0 +1,393 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infinity Car Palace - Dent Removal</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: url("{% static 'asset/bmw.png' %}") no-repeat center center/cover;
+      color: white;
+      min-height: 200vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 70px;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 50px;
+      z-index: 1000;
+    }
+
+    nav .logo {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: #00bfff;
+      margin-left: -1300px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #00bfff;
+    }
+
+    .user-pic {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .user-pic:hover {
+      transform: scale(1.05);
+    }
+
+    .sub-menu-wrap {
+      position: absolute;
+      top: 70px;
+      right: 40px;
+      width: 220px;
+      background: #111;
+      border-radius: 10px;
+      overflow: hidden;
+      transform: scale(0);
+      transform-origin: top right;
+      transition: 0.3s ease;
+    }
+
+    .sub-menu-wrap.open-menu {
+      transform: scale(1);
+    }
+
+    .sub-menu { padding: 15px; }
+
+    .user-info { text-align: center; color: white; }
+
+    .user-info img { width: 60px; margin-bottom: 10px; }
+
+    .btn-login, .btn-signin, .btn-logout {
+      background: #00bfff;
+      border: none;
+      padding: 8px 14px;
+      margin: 4px 0;
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+      width: 90%;
+      transition: 0.3s;
+    }
+
+    .btn-login:hover, .btn-signin:hover, .btn-logout:hover {
+      background: #009adf;
+    }
+
+    /* Main Content */
+    .content {
+      margin-top: 140px;
+      text-align: center;
+      padding: 50px 30px;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 15px;
+      max-width: 1100px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .content h1 {
+      font-size: 50px;
+      color: #00bfff;
+      margin-bottom: 20px;
+    }
+
+    .content p {
+      max-width: 800px;
+      margin: 10px auto;
+      font-size: 18px;
+      line-height: 1.6;
+      color: #eee;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Service Cards */
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      margin-top: 50px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      border-radius: 15px;
+      padding: 25px;
+      backdrop-filter: blur(8px);
+      transition: 0.4s;
+      animation: fadeIn 1.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      background: rgba(0,191,255,0.2);
+    }
+
+    .card img {
+      width: 60px;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      color: #00bfff;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #ddd;
+      font-size: 15px;
+    }
+
+    /* Button */
+    .btn-inspection {
+      display: inline-block;
+      margin-top: 40px;
+      padding: 14px 30px;
+      background: #00bfff;
+      color: white;
+      font-size: 18px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .btn-inspection:hover {
+      background: #009adf;
+      transform: scale(1.05);
+    }
+
+    /* Footer */
+    footer {
+      background: #000;
+      color: white;
+      padding: 50px 100px;
+      margin-top: 790px;
+    }
+
+    .footer-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .footer-section {
+      width: 22%;
+      margin-bottom: 30px;
+    }
+
+    .footer-section h3 {
+      color: #00bfff;
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+
+    .footer-section p {
+      color: #ccc;
+      margin: 6px 0;
+      font-size: 15px;
+    }
+
+    .footer-section a {
+      color: #ccc;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-section a:hover {
+      color: #00bfff;
+    }
+
+    .social a {
+      color: white;
+      margin-right: 12px;
+      font-size: 18px;
+      text-decoration: none;
+    }
+
+    .social a:hover {
+      color: #00bfff;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid #222;
+      padding-top: 20px;
+      color: #888;
+      font-size: 14px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .footer-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .footer-section {
+        width: 80%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <img src="{% static 'asset/infinity.png' %}" alt="Logo" style="height:50px;">
+    <div class="logo">INFINITY</div>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/category">Category</a></li>
+      <li><a href="/contact">Contact</a></li>
+      <li>
+        <img src="{% static 'asset/user.png' %}" class="user-pic" onclick="toggleMenu()">
+        <div class="sub-menu-wrap" id="subMenu">
+          <div class="sub-menu">
+            <div class="user-info">
+              {% if user.is_authenticated %}
+                <img src="{% static 'asset/man.png' %}">
+                <h4>{{ user.username }}</h4>
+                <a href="/logout"><button class="btn-logout">Logout</button></a>
+              {% else %}
+                <a href="/register"><button class="btn-signin">Signin</button></a>
+                <a href="/login"><button class="btn-login">Login</button></a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Dent Removal Content -->
+  <div class="content">
+    <h1>Dent Removal Services</h1>
+    <p>At Infinity Car Palace, we specialize in professional dent removal using modern paintless repair techniques. Restore your car’s smooth finish without costly repainting — fast, affordable, and flawless.</p>
+
+    <div class="service-grid">
+      <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/5651/5651603.png" alt="">
+        <h3>Paintless Dent Repair</h3>
+        <p>Quick, eco-friendly dent removal that maintains your car’s original paint and shine.</p>
+      </div>
+      <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/3209/3209382.png" alt="">
+        <h3>Panel Restoration</h3>
+        <p>We reshape and restore panels for a seamless factory-finish look.</p>
+      </div>
+      <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/6997/6997894.png" alt="">
+        <h3>Scratch & Dent Combo</h3>
+        <p>Remove dents and buff scratches to restore your car’s pristine exterior.</p>
+      </div>
+    </div>
+
+    <a href="/contact" class="btn-inspection">Book an inspection</a>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <p>Email: infinity4carpalace@gmail.com</p>
+        <p>Phone: +91 92637 39352</p>
+        <p>Address: Unit 4B, Motorlane Industrial Park</p>
+        <div class="social">
+          <a href="#">Facebook</a>
+          <a href="#">Instagram</a>
+          <a href="#">Twitter</a>
+        </div>
+      </div>
+
+      <div class="footer-section">
+        <h3>Our Services</h3>
+        <p>Car Painting</p>
+        <p>Car Washing</p>
+        <p>Interior Detailing</p>
+        <p>Engine Diagnostics</p>
+      </div>
+
+      <div class="footer-section">
+        <h3>Major Brands</h3>
+        <p>SUZUKI</p>
+        <p>LAND ROVER</p>
+        <p>HYUNDAI</p>
+        <p>TOYOTA</p>
+      </div>
+
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <p><a href="/">Home</a></p>
+        <p><a href="/about">About</a></p>
+        <p><a href="/category">Category</a></p>
+        <p><a href="/contact">Contact</a></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 INFINITY. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    let subMenu = document.getElementById("subMenu");
+    function toggleMenu() {
+      subMenu.classList.toggle("open-menu");
+    }
+  </script>
+</body>
+</html>

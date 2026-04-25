@@ -1,0 +1,178 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-image: url(/static/asset/lr-d.png);
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        #B {
+            position: absolute;
+            left:900px;
+            top:50px;
+            font-size: 40px;
+            text-align: center;
+            color:white;
+            
+        }
+        #a {
+            position: absolute;
+            top:45px;
+            height:60px;
+            left:820px;
+            color:white
+        }
+        #b {
+            position: absolute;
+            top:45px;
+            height:60px;
+            left:1090px;
+            color:white;
+        }
+        #C {
+            position: absolute;
+            background-image: transparent;
+            backdrop-filter: blur(3px);
+            height:650px;
+            width:700px;
+            left:650px;
+            top:150px;
+            box-shadow:0 6px 18px rgba(255, 255, 255, 0.5);
+                   
+        }
+        #D {
+            color:white;
+            font-size:55px;
+            text-align: center;
+            font-family: "Quicksand", sans-serif;
+        }
+        #E { 
+            position: absolute;
+            color:white;
+            font-size:40px;
+            text-align: left;
+            left:45px;
+            top:150px;
+            font-family: "Quicksand", sans-serif;
+        }
+        #c{
+            position: absolute;
+            left: 200px;
+            top:10px;
+            border-radius: 5px;
+            width:20vw; height:4vh;
+            text-align: center;
+            color:white;
+            background-color: black;
+        }
+        #F { 
+            position: absolute;
+            color:white;
+            font-size:40px;
+            text-align: left;
+            top:240px;
+            left:50px;
+            font-family: "Quicksand", sans-serif;
+        }
+        #d{
+            position: absolute;
+            left:200px;
+            border-radius: 5px;
+            width:19.9vw; height:4vh;
+            text-align: center;
+            color:white;
+            background-color: black;
+        }
+        #e {
+            color:white;
+            position: absolute;
+            font-size: 15px;
+            bottom: 330px;
+            left:230px;
+        }
+        #f {
+            color:white;
+            position: absolute;
+            font-size: 15px;
+            bottom: 330px;
+            left:400px;
+        }   
+       
+        #g {
+            background-image: linear-gradient(to right, #1F1C2C 0%, #928DAB  51%, #1F1C2C  100%);
+            margin: 10px;
+            padding: 15px 45px;
+            text-align: center;
+            text-transform: uppercase;
+            transition: 0.8s;
+            background-size: 200% auto;
+            color: white;            
+            box-shadow: 0 0 20px 5px rgba(128, 128, 128, 0.436); 
+            border-radius: 10px;
+            display: block;
+            position: absolute;
+            bottom:230px;
+            left:240px;
+            text-align: center;
+            height:50px; width:200px;
+            font-size: 20px;
+            text-decoration: none;
+        }
+
+        #g:hover {
+            background-position: right center;
+            color: #fff;
+            background-color: #00b7ff;
+            box-shadow: 0px 0px 15px #00b7ff, 0px 0px 45px #00b7ff, 0px 0px 90px #00b7ff;
+            text-decoration: none;
+        }
+        #h {
+            position: absolute;
+            right:20px
+        }
+        h5 {
+            color:red;
+            font-size: 25px;
+            font-family:'Times New Roman', Times, serif;
+            text-transform: uppercase;
+        }
+         
+
+    </style>
+</head>
+<body>
+    <div id="A">
+        <div id="B">INFINITY</div>
+        
+        <div><img src="{%static 'asset/infinity.png'%}" id="a"></div>
+        <div><img src="{%static 'asset/infinity.png'%}" id="b"></div>
+        <div id="C">
+            <div id="D">Login
+                {% for M in messages %}
+                <h5>{{ M }}</h5>
+                {% endfor %}
+                <form method="post">
+                    {% csrf_token %}
+                    <div id="E">username
+                        <input type="text" placeholder="enter your username" id="c" name="username">
+                    </div>
+                    <div id="F">password
+                        <input type="password" placeholder="enter your password" id="d" name="password">
+                    </div>
+                        <a href="/forget" id="e">FORGET PASSWORD</a>
+                        <a href="/register" id="f">REGISTER</a>
+                    <br>
+                    <button type="submit" id="g">LOGIN</button>
+                </form>
+                
+            </div>
+        </div>
+    </div>
+</body>
+</html>

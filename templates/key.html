@@ -1,0 +1,400 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Infinity — Paint Form</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --accent:#0f6f5b;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --bg:#f5f7f8;
+      --radius:14px;
+      font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      background-image: url(/static/asset/paint.jpg);
+      color:#0b1220;
+      line-height:1.45;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+    }
+
+    /* === NAVBAR === */
+    .navdiv {
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 999;
+      backdrop-filter: blur(10px);
+      background: rgba(0, 0, 0);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+    }
+
+    .navbar .left {
+      display: flex;
+      align-items: center;
+      margin-left: -400px;
+    }
+
+    .navbar .logo {
+      height: 45px;
+      width: auto;
+    }
+
+    .name {
+      color:#00bfff;
+      font-weight:700;
+      font-size:20px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      margin-left: 1450px;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #00bfff;
+    }
+
+    .user-pic {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid white;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-left: 50px;
+    }
+
+    .user-pic:hover {
+      transform: scale(1.05);
+    }
+
+    .sub-menu-wrap {
+      position: absolute;
+      top: 70px;
+      right: 40px;
+      width: 220px;
+      background: #111;
+      border-radius: 10px;
+      overflow: hidden;
+      transform: scale(0);
+      transform-origin: top right;
+      transition: 0.3s ease;
+    }
+
+    .sub-menu-wrap.open-menu {
+      transform: scale(1);
+    }
+
+    .sub-menu { padding: 15px; }
+
+    .user-info { text-align: center; color: white; }
+
+    .user-info img { width: 60px; margin-bottom: 10px; }
+
+    .btn-login, .btn-signin, .btn-logout {
+      background: #00bfff;
+      border: none;
+      padding: 8px 14px;
+      margin: 4px 0;
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+      width: 90%;
+      transition: 0.3s;
+    }
+
+    .btn-login:hover, .btn-signin:hover, .btn-logout:hover {
+      background: #009adf;
+    }
+
+    /* === FORM SECTION === */
+    .form-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 90vh;
+      margin-top: 80px;
+    }
+
+    .form-container {
+      background: #fff;
+      padding: 40px;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      width: 380px;
+      text-align: center;
+    }
+
+    .form-container h2 {
+      margin-bottom: 20px;
+      color: var(--accent);
+      font-size: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #333;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    input[type="text"]:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 10px;
+      background-color: var(--accent);
+      border: none;
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .submit-btn:hover {
+      background-color: #0c5d4d;
+    }
+
+    /* === FOOTER === */
+    footer {
+      background:#000;
+      color:white;
+      padding:50px 100px;
+      margin-top:auto;
+    }
+
+    .footer-container {
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      flex-wrap:wrap;
+    }
+
+    .footer-section {
+      width:22%;
+      margin-bottom:30px;
+    }
+
+    .footer-section h3 {
+      color:#00bfff;
+      margin-bottom:15px;
+      font-size:20px;
+    }
+
+    .footer-section p {
+      color:#ccc;
+      margin:6px 0;
+      font-size:15px;
+    }
+
+    .footer-section a {
+      color:#ccc;
+      text-decoration:none;
+      transition:color 0.3s;
+    }
+
+    .footer-section a:hover {
+      color:#00bfff;
+    }
+
+    .social a {
+      color:white;
+      margin-right:12px;
+      font-size:18px;
+      text-decoration:none;
+    }
+
+    .social a:hover {
+      color:#00bfff;
+    }
+
+    .footer-bottom {
+      text-align:center;
+      border-top:1px solid #222;
+      padding-top:20px;
+      color:#888;
+      font-size:14px;
+      margin-top:20px;
+    }
+
+    @media (max-width:900px){
+      .footer-container{flex-direction:column;align-items:center;}
+      .footer-section{width:80%;text-align:center;}
+    }
+  </style>
+
+  <script>
+    function toggleMenu(){
+      const subMenu = document.getElementById("subMenu");
+      subMenu.classList.toggle("open-menu");
+    }
+  </script>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <div class="navdiv">
+    <div class="navbar">
+      <div class="left">
+        <img src="{% static 'asset/infinity.png' %}" class="logo" alt="Infinity Logo">
+        <div class="name">INFINITY</div>
+      </div>
+
+      <div class="nav-links">
+        <a href="/home">Home</a>
+        <a href="/about">About</a>
+        <a href="/category">Category</a>
+        <a href="/contact">Contact</a>
+      </div>
+
+      <div class="right">
+        <img src="{% static 'asset/user.png' %}" class="user-pic" onclick="toggleMenu()">
+
+        <div class="sub-menu-wrap" id="subMenu">
+          <div class="sub-menu">
+            <div class="user-info">
+              {% if user.is_authenticated %}
+                <img src="{% static 'asset/man.png' %}">
+                <h4>{{ user.username }}</h4>
+                <a href="/logout"><button class="btn-logout">Logout</button></a>
+              {% else %}
+                <a href="/register"><button class="btn-signin">Signin</button></a>
+                <a href="/login"><button class="btn-login">Login</button></a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM SECTION -->
+  <section class="form-section">
+    <div class="form-container">
+      <h2>Vehicle Paint Form</h2>
+      <form action="#" method="post">
+        {% csrf_token %}
+        <div class="form-group">
+          <label for="username">Username:</label>
+          <input type="text" id="username" name="username" required>
+        </div>
+
+        <div class="form-group">
+          <label for="reg_no">Vehicle Reg. No:</label>
+          <input type="text" id="reg_no" name="reg_no" required>
+        </div>
+
+        <div class="form-group">
+          <label for="paint">Select Paint:</label>
+          <select id="paint" name="paint" required>
+            <option value="">-- Select Paint Color --</option>
+            <option value="red">Red</option>
+            <option value="blue">Blue</option>
+            <option value="black">Black</option>
+            <option value="white">White</option>
+            <option value="silver">Silver</option>
+          </select>
+        </div>
+
+        <button type="submit" class="submit-btn"><a href="/order">Submit</a></button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <p>Email: infinity4carpalace@gmail.com</p>
+        <p>Phone: +91 92637 39352</p>
+        <p>Address: Unit 4B, Motorlane Industrial Park</p>
+        <div class="social">
+          <a href="#">Facebook</a>
+          <a href="#">Instagram</a>
+          <a href="#">Twitter</a>
+        </div>
+      </div>
+
+      <div class="footer-section">
+        <h3>Our Services</h3>
+        <p>Car Painting</p>
+        <p>Car Washing</p>
+        <p>Interior Detailing</p>
+        <p>Engine Diagnostics</p>
+      </div>
+
+      <div class="footer-section">
+        <h3>Major Brands</h3>
+        <p>SUZUKI</p>
+        <p>LAND ROVER</p>
+        <p>HYUNDAI</p>
+        <p>TOYOTA</p>
+      </div>
+
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <p><a href="/home">Home</a></p>
+        <p><a href="/about">About</a></p>
+        <p><a href="/category">Category</a></p>
+        <p><a href="/contact">Contact</a></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 INFINITY. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

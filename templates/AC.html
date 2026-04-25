@@ -1,0 +1,253 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Infinity — Car AC Repair</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --accent:#0f6f5b;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --bg:#f5f7f8;
+      --radius:14px;
+      font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:#0b1220;line-height:1.45;min-height:100vh;display:flex;flex-direction:column;}
+
+    /* NAVBAR */
+    .navdiv{width:100%;position:fixed;top:0;left:0;z-index:999;backdrop-filter:blur(10px);background:rgba(0,0,0);box-shadow:0 4px 10px rgba(0,0,0,0.4);}
+    .navbar{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;padding:14px 20px;}
+    .navbar .left{display:flex;align-items:center;margin-left:-400px;}
+    .navbar .logo{height:45px;width:auto;}
+    .name{color:#00bfff;font-weight:700;font-size:20px;}
+    .nav-links{display:flex;gap:24px;margin-left:1450px;}
+    .nav-links a{color:white;text-decoration:none;font-weight:600;transition:color 0.3s;}
+    .nav-links a:hover{color:#00bfff;}
+    .user-pic{width:40px;height:40px;border-radius:50%;border:2px solid white;cursor:pointer;transition:0.3s;margin-left:50px;}
+    .user-pic:hover{transform:scale(1.05);}
+    .sub-menu-wrap{position:absolute;top:70px;right:40px;width:220px;background:#111;border-radius:10px;overflow:hidden;transform:scale(0);transform-origin:top right;transition:0.3s ease;}
+    .sub-menu-wrap.open-menu{transform:scale(1);}
+    .sub-menu{padding:15px;}
+    .user-info{text-align:center;color:white;}
+    .user-info img{width:60px;margin-bottom:10px;}
+    .btn-login,.btn-signin,.btn-logout{background:#00bfff;border:none;padding:8px 14px;margin:4px 0;border-radius:6px;color:white;cursor:pointer;font-weight:600;width:90%;transition:0.3s;}
+    .btn-login:hover,.btn-signin:hover,.btn-logout:hover{background:#009adf;}
+    .sub-menu-link{display:flex;align-items:center;justify-content:space-between;color:#ccc;padding:8px;text-decoration:none;transition:0.3s;}
+    .sub-menu-link:hover{background:#222;}
+
+    /* HEADER */
+    header{
+      background:linear-gradient(90deg,#062c2a 0%, rgba(6,44,42,0.85) 60%),
+      url('https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color:#fff;
+      padding:120px 20px 60px;
+      margin-top:70px;
+    }
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+    h1{font-size:36px;margin:8px 0 0}
+    p.lead{color:rgba(255,255,255,0.9);max-width:760px}
+
+    /* AC REPAIR SECTION */
+    section.ac-repair{
+      background:var(--card);
+      margin-top:40px;
+      border-radius:var(--radius);
+      padding:40px;
+      box-shadow:0 6px 20px rgba(0,0,0,0.06);
+    }
+    .ac-repair h2{
+      color:var(--accent);
+      margin-bottom:16px;
+      font-size:26px;
+    }
+    .ac-content{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:30px;
+      align-items:center;
+    }
+    .ac-content img{
+      width:100%;
+      border-radius:12px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    }
+    .ac-text p{
+      color:var(--muted);
+      margin-bottom:12px;
+    }
+    .ac-list{
+      list-style:disc;
+      padding-left:18px;
+      color:var(--muted);
+      margin-bottom:18px;
+    }
+    .btn-book{
+      display:inline-block;
+      background:var(--accent);
+      color:white;
+      padding:10px 18px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:700;
+      transition:0.3s;
+    }
+    .btn-book:hover{background:#0a4d3e;}
+
+    /* FOOTER */
+    footer{background:#000;color:white;padding:50px 100px;margin-top:50px;}
+    .footer-container{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;}
+    .footer-section{width:22%;margin-bottom:30px;}
+    .footer-section h3{color:#00bfff;margin-bottom:15px;font-size:20px;}
+    .footer-section p{color:#ccc;margin:6px 0;font-size:15px;}
+    .footer-section a{color:#ccc;text-decoration:none;transition:color 0.3s;}
+    .footer-section a:hover{color:#00bfff;}
+    .social a{color:white;margin-right:12px;font-size:18px;text-decoration:none;}
+    .social a:hover{color:#00bfff;}
+    .footer-bottom{text-align:center;border-top:1px solid #222;padding-top:20px;color:#888;font-size:14px;margin-top:20px;}
+    @media (max-width:900px){
+      .ac-content{grid-template-columns:1fr;}
+      .footer-container{flex-direction:column;align-items:center;}
+      .footer-section{width:80%;text-align:center;}
+    }
+  </style>
+
+  <script>
+    function toggleMenu(){
+      const subMenu = document.getElementById("subMenu");
+      subMenu.classList.toggle("open-menu");
+    }
+  </script>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navdiv">
+    <div class="navbar">
+      <div class="left">
+        <img src="{% static 'asset/infinity.png' %}" class="logo" alt="Infinity Logo">
+        <div class="name">INFINITY</div>
+      </div>
+
+      <div class="nav-links">
+        <a href="/home">Home</a>
+        <a href="/about">About</a>
+        <a href="/category">Category</a>
+        <a href="/contact">Contact</a>
+      </div>
+
+      <div class="right">
+        <img src="{% static 'asset/user.png' %}" class="user-pic" onclick="toggleMenu()">
+        <div class="sub-menu-wrap" id="subMenu">
+          <div class="sub-menu">
+            <div class="user-info">
+              {% if user.is_authenticated %}
+                <img src="{% static 'asset/man.png' %}">
+                <h4>{{ user.username }}</h4>
+                <a href="/logout"><button class="btn-logout">Logout</button></a>
+              {% else %}
+                <a href="/register"><button class="btn-signin">Signin</button></a>
+                <a href="/login"><button class="btn-login">Login</button></a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <h1>Car AC Repair & Cooling System Service</h1>
+      <p class="lead">
+        Stay cool and comfortable every drive. Infinity’s certified AC specialists ensure your car’s air conditioning runs efficiently, quietly, and reliably.
+      </p>
+    </div>
+  </header>
+
+  <!-- CAR AC REPAIR SECTION -->
+  <main class="container">
+    <section class="ac-repair">
+      <h2>Professional Car AC Repair Services</h2>
+      <div class="ac-content">
+        <div class="ac-text">
+          <p>
+            Whether your AC is blowing warm air, making strange noises, or leaking refrigerant, our expert team at <strong>Infinity</strong> diagnoses and fixes every issue using advanced tools and genuine parts.
+          </p>
+          <ul class="ac-list">
+            <li>Comprehensive AC system check-up & gas refill</li>
+            <li>Compressor repair or replacement</li>
+            <li>Cooling coil & condenser cleaning</li>
+            <li>Leak detection and refrigerant recovery</li>
+            <li>Cabin filter & blower service</li>
+          </ul>
+          <p>We use eco-friendly refrigerants and offer 30-day service warranty on all AC repairs.</p>
+          <a href="/contact" class="btn-book">Book AC Inspection →</a>
+        </div>
+        <div>
+          <img src="{% static 'asset/ac.jpg' %}" alt="Car AC repair service">
+        </div>
+      </div>
+    </section>
+
+    <!-- Existing Services Section -->
+    <section class="services" style="margin-top:40px;">
+      <h2 style="margin-bottom:18px;font-size:22px">Other Services We Offer</h2>
+      <div class="grid">
+        <div class="card"><div class="service-icon">🎨</div><div class="service-title">Car Painting</div><div class="service-desc">Premium painting and color restoration.</div></div>
+        <div class="card"><div class="service-icon">🧽</div><div class="service-title">Car Washing</div><div class="service-desc">Deep clean exterior and interior detailing.</div></div>
+        <div class="card"><div class="service-icon">⚙️</div><div class="service-title">Mechanical Repairs</div><div class="service-desc">Engine servicing, brakes, and diagnostics.</div></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <p>Email: infinity4carpalace@gmail.com</p>
+        <p>Phone: +91 92637 39352</p>
+        <p>Address: Unit 4B, Motorlane Industrial Park</p>
+        <div class="social">
+          <a href="#">Facebook</a>
+          <a href="#">Instagram</a>
+          <a href="#">Twitter</a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h3>Our Services</h3>
+        <p>Car Painting</p>
+        <p>Car Washing</p>
+        <p>Interior Detailing</p>
+        <p>AC Repair</p>
+      </div>
+      <div class="footer-section">
+        <h3>Major Brands</h3>
+        <p>SUZUKI</p>
+        <p>LAND ROVER</p>
+        <p>HYUNDAI</p>
+        <p>TOYOTA</p>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <p><a href="/home">Home</a></p>
+        <p><a href="/about">About</a></p>
+        <p><a href="/category">Category</a></p>
+        <p><a href="/contact">Contact</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 INFINITY. All Rights Reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
